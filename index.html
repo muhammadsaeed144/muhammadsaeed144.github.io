@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=19">
+<link rel="stylesheet" href="styles.css?v=20">
 <script>document.documentElement.classList.add('js');setTimeout(function(){var c=document.documentElement.classList;c.remove('wait');c.add('go');c.add('ready')},8000)</script>
 </head>
 <body>
@@ -42,7 +42,7 @@
 <header class="nav">
   <a class="brand" href="#top" aria-label="Muhammad Saeed, back to top"><i class="rec"></i>Saeed</a>
   <nav aria-label="Main" id="mainNav">
-    <i class="nav-pill" aria-hidden="true"></i><a href="#top">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#reel">Films</a><a href="#breakdown">The Show</a><a href="#festival">Festival</a><a href="#clients">Clients</a><a href="#contact">Contact</a>
+    <i class="nav-pill" aria-hidden="true"></i><a href="#top">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#reel">Films</a><a href="#breakdown">The Show</a><a href="#festival">Festival</a><a href="#clients">Clients</a><a href="#contact">Contact</a>
   </nav>
   <div class="nav-end">
     <a class="cv-pill" href="assets/Muhammad-Saeed-CV.pdf" download="Muhammad-Saeed-CV.pdf" data-icon="download" data-magnetic>CV</a>
@@ -52,9 +52,9 @@
 
 <div class="mnav" id="mnav" aria-hidden="true" data-lenis-prevent>
   <nav aria-label="Menu">
-    <a href="#about" style="--i:0"><span>01</span>About</a>
-    <a href="#experience" style="--i:1"><span>02</span>Experience</a>
-    <a href="#work" style="--i:2"><span>03</span>Work</a>
+    <a href="#work" style="--i:0"><span>01</span>Work</a>
+    <a href="#about" style="--i:1"><span>02</span>About</a>
+    <a href="#experience" style="--i:2"><span>03</span>Experience</a>
     <a href="#reel" style="--i:3"><span>04</span>Films</a>
     <a href="#breakdown" style="--i:4"><span>05</span>The Show</a>
     <a href="#festival" style="--i:5"><span>06</span>Festival</a>
@@ -83,12 +83,26 @@
     <div class="hero-foot">
       <p class="tagline">I write, visualize and bring thoughts to life.</p>
       <p class="reach">Egypt &amp; the Gulf</p>
-      <a class="scroll" href="#about">Enter <span aria-hidden="true">↓</span></a>
+      <a class="scroll" href="#work">Enter <span aria-hidden="true">↓</span></a>
     </div>
   </div>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="skills"></div></div>
+
+<section class="work" id="work">
+  <div class="wrap section-head">
+    <div><p class="label reveal">The work</p><h2 class="reveal">Selected <em>projects</em></h2></div>
+    <div class="deck-ctl reveal">
+      <span class="deck-count" id="deckCount">01 / 15</span>
+      <button type="button" class="round" id="deckPrev" aria-label="Previous project">←</button>
+      <button type="button" class="round" id="deckNext" aria-label="Next project">→</button>
+    </div>
+  </div>
+  <div class="deck" id="deck" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Selected projects. Use the arrow keys to move, Enter to open."></div>
+  <div class="deck-index" id="deckIndex"></div>
+  <p class="deck-hint" aria-hidden="true">Slides on its own · Drag or swipe to browse · Click a project to open it</p>
+</section>
 
 <section class="about" id="about">
   <svg class="about-word reveal" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -135,20 +149,6 @@
     <div class="nle reveal" id="nle"></div>
     <ol class="exp-list" id="expList"></ol>
   </div>
-</section>
-
-<section class="work" id="work">
-  <div class="wrap section-head">
-    <div><p class="label reveal">The work</p><h2 class="reveal">Selected <em>projects</em></h2></div>
-    <div class="deck-ctl reveal">
-      <span class="deck-count" id="deckCount">01 / 15</span>
-      <button type="button" class="round" id="deckPrev" aria-label="Previous project">←</button>
-      <button type="button" class="round" id="deckNext" aria-label="Next project">→</button>
-    </div>
-  </div>
-  <div class="deck" id="deck" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Selected projects. Use the arrow keys to move, Enter to open."></div>
-  <div class="deck-index" id="deckIndex"></div>
-  <p class="deck-hint" aria-hidden="true">Slides on its own · Drag or swipe to browse · Click a project to open it</p>
 </section>
 
 <section class="reel" id="reel">
@@ -272,7 +272,7 @@
 
 <noscript><p style="padding:24px;color:#fff">This portfolio uses JavaScript to play the films. Email muuhammad.saeed192@gmail.com or <a href="assets/Muhammad-Saeed-CV.pdf">download the CV</a>.</p></noscript>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
-<script src="data.js?v=19"></script>
-<script src="app.js?v=19"></script>
+<script src="data.js?v=20"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>

@@ -300,7 +300,7 @@ a.clip{cursor:pointer}
 .deck-hint{text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:18px}
 
 /* reel strip */
-.reel{padding-bottom:clamp(90px,12vw,170px)}
+.reel{padding-block:clamp(90px,12vw,170px)}
 .strip{display:flex;gap:10px;overflow-x:auto;padding:0 var(--pad) 16px;scroll-padding-inline:var(--pad);scrollbar-width:none;cursor:grab}
 .strip::-webkit-scrollbar{display:none}
 .strip.drag{cursor:grabbing;scroll-behavior:auto}
