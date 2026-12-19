@@ -42,13 +42,12 @@
     });
   });
 
-  /* ---------- Boot, timecode ---------- */
-  var start = performance.now(), tc = $('#tc'), boot = $('.boot-count');
+  /* ---------- Boot ---------- */
+  var start = performance.now(), boot = $('.boot-count');
   function code(ms) {
     var f = Math.floor(ms / 40), s = Math.floor(f / 25), m = Math.floor(s / 60), h = Math.floor(m / 60);
     return pad2(h) + ':' + pad2(m % 60) + ':' + pad2(s % 60) + ':' + pad2(f % 25);
   }
-  if (!reduced) setInterval(function () { tc.textContent = code(performance.now() - start); }, 80);
   /* Intro: the slate snaps shut with a clack. Browsers only allow sound after a tap or click,
      so when sound is blocked the slate waits open for a tap, then carries on silently after a few seconds. */
   var AC = window.AudioContext || window.webkitAudioContext, actx = null, went = false;
