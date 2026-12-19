@@ -460,7 +460,7 @@
       : '<img src="' + img(p.cover) + '" alt="" loading="lazy" draggable="false"' + ((p.pos || p.zoom) ? ' style="' + (p.pos ? 'object-position:' + p.pos + ';' : '') + (p.zoom ? '--z:' + p.zoom : '') + '"' : '') + '>';
     return '<article class="slide" data-i="' + i + '" aria-label="' + (i + 1) + ' of ' + N + ': ' + esc(p.title) + '">' +
       '<div class="slide-media">' + media + '</div>' +
-      '<div class="slide-info"><p class="slide-kicker"><b>' + pad2(i + 1) + '</b>' + esc(p.client) + ' · ' + esc(p.kind) + '</p>' +
+      '<div class="slide-info"><p class="slide-kicker"><b>' + pad2(i + 1) + '</b>' + esc(p.client) + ' · ' + esc(p.kind) + (p.featured ? '<i class="feat">Featured</i>' : '') + '</p>' +
       '<h3>' + esc(p.title) + '</h3><p class="slide-lede">' + esc(p.lede) + '</p>' +
       '<div class="slide-foot"><span>' + esc([p.place, p.year].filter(Boolean).join(' · ')) + ' · ' + filmCount(p) + '</span>' +
       '<a class="slide-open" href="#/' + p.slug + '" tabindex="-1">Open project →</a></div></div></article>';
@@ -655,7 +655,7 @@
       '<button type="button" class="btn-sm" id="caseClose">Close ✕</button></div>' +
       '<div class="case-hero">' + (p.collage
         ? '<div class="collage">' + p.list.slice(0, 4).map(function (f) { return '<img src="' + f.poster + '" alt="">'; }).join('') + '</div>'
-        : '<img class="hero-still" src="' + img(p.hero) + '" alt="">') +
+        : '<img class="hero-still" src="' + img(p.hero) + '" alt=""' + (p.heroPos ? ' style="object-position:' + p.heroPos + '"' : '') + '>') +
       '<div class="case-head wrap"><p class="case-kind"><b>●</b> ' + esc(p.kind) + ' · ' + esc([p.place, p.year].filter(Boolean).join(' · ')) + ' · ' + filmCount(p) + '</p>' +
       '<h2 id="caseTitle">' + esc(p.title) + '</h2>' +
       (p.arabic ? '<p class="arabic" lang="ar">' + esc(p.arabic) + '</p>' : '') + '</div></div>' +

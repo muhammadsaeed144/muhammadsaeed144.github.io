@@ -282,6 +282,7 @@ a.clip{cursor:pointer}
 .slide.active .slide-info{opacity:1;transform:none;transition-delay:.3s}
 .slide-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#d4d4d8;margin-bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .slide-kicker b{color:#fff;background:var(--blue);padding:2px 8px;border-radius:99px;font-weight:500}
+.slide-kicker .feat{font-style:normal;color:#0a1124;background:#fff;padding:2px 10px;border-radius:99px;font-weight:500}
 .slide h3{font-weight:500;font-size:clamp(34px,5.2vw,84px);letter-spacing:-.045em;line-height:1}
 .slide-lede{max-width:38em;color:#d4d4d8;font-size:clamp(15px,1.25vw,18px);margin-top:12px}
 .slide-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}

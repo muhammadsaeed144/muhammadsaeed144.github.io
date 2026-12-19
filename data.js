@@ -29,9 +29,18 @@ window.CLIENTS = [
 ];
 
 /* More brands from the projects, shown as a moving line of names under the logos. */
-window.BRANDS = ["Juno Babies", "Isuzu", "Neweast", "Dermactive", "Abbott", "Kuwait Central Blood Bank", "Wegz", "Nobles Properties", "Whites", "Sudair Pharma", "Bayer", "Mölnlycke", "Dr. Sulaiman Al Habib"];
+window.BRANDS = ["Kanrouz", "Juno Babies", "Isuzu", "Neweast", "Dermactive", "Abbott", "Kuwait Central Blood Bank", "Wegz", "Nobles Properties", "Whites", "Sudair Pharma", "Bayer", "Mölnlycke", "Dr. Sulaiman Al Habib"];
 
 window.PORTFOLIO = [
+  {
+    slug: "kanrouz", client: "Kanrouz", title: "Wrong Season", kind: "Winter collection launch", featured: true,
+    place: "Egypt", cover: "kanrouz-01", pos: "90% 40%", hero: "kanrouz-01", heroPos: "90% 40%", span: "feature",
+    lede: "Everyone knows Kanrouz for burkinis. So does the director we hired. He keeps shooting a summer ad, and the collection is for winter.",
+    brief: "Kanrouz was releasing its new winter collection, but people only think of the brand as burkinis. The launch had to change that picture and announce that the collection is out now.",
+    idea: "Turn the misunderstanding into the ad. A director is hired to shoot for Kanrouz and assumes it must be another burkini film: pools, beaches, sunsets. He gets every scene wrong until the whole location falls apart, and only then finds out what he was meant to be shooting: the new winter collection, available now.",
+    role: "Creative Strategist on the account. I built the overall strategy for Kanrouz and helped develop the creative concept for this film.",
+    films: [["Winter Collection Film","2:01","h"]]
+  },
   {
     slug: "juno-babies", client: "Juno Babies", title: "Approved by Moms", kind: "Launch campaign",
     place: "Egypt", year: "2026", cover: "juno-babies-02", collage: true, span: "tall",
