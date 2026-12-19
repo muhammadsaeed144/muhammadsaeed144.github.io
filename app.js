@@ -93,23 +93,6 @@
     }, 40);
   }
 
-  /* ---------- Hero: floating icons for the core of the work ---------- */
-  var FLOAT = [
-    { t: 'Copywriting', i: 'pen', x: 6, y: 21, d: 1.2, c: '#ff5a4d', xm: 5, ym: 19 },
-    { t: 'Storytelling', i: 'book', x: 20, y: 32, d: .7, c: '#ff3d8b', xm: 7, ym: 43 },
-    { t: 'Filmmaking', i: 'clap', x: 35, y: 18, d: 1, c: '#a78bfa', xm: 82, ym: 17 },
-    { t: 'Content strategy', i: 'target', x: 46, y: 31, d: .6, c: '#22d3ee' },
-    { t: 'AI commercials', i: 'spark', x: 56, y: 15, d: .9, c: '#ffb020', xm: 84, ym: 40 },
-    { t: 'Podcasts', i: 'mic', x: 85, y: 44, d: .8, c: '#ff3d8b', xm: 78, ym: 53 },
-    { t: 'Directing', i: 'cam', x: 80, y: 73, d: 1.1, c: '#4ade80' }
-  ];
-  var floaters = $('#floaters');
-  floaters.innerHTML = FLOAT.map(function (f, k) {
-    var st = '--x:' + f.x + '%;--y:' + f.y + '%;--c:' + f.c + ';--k:' + k + (f.xm != null ? ';--xm:' + f.xm + '%;--ym:' + f.ym + '%' : '');
-    return '<div class="fl" style="' + st + '" data-d="' + f.d + '"><div class="fl-in"><span class="fl-ic">' + icon(f.i) + '</span><span class="fl-t">' + f.t + '</span></div></div>';
-  }).join('');
-  var fls = $$('.fl', floaters);
-
   /* ---------- Hero: a light that follows the cursor ---------- */
   var hero = $('.hero'), lit = $('.hero-img.lit'), heroCopy = $('#heroCopy');
   var tx = 0.76, ty = 0.32, cx = tx, cy = ty, touched = false;
@@ -139,11 +122,6 @@
     cx += (tx - cx) * 0.05; cy += (ty - cy) * 0.05;
     lit.style.setProperty('--mx', (cx * 100).toFixed(2) + '%');
     lit.style.setProperty('--my', (cy * 100).toFixed(2) + '%');
-    var sy = Math.min(scrollY, ch);
-    for (var k = 0; k < fls.length; k++) {
-      var d = +fls[k].dataset.d;
-      fls[k].style.transform = 'translate3d(' + ((0.5 - cx) * 46 * d).toFixed(1) + 'px,' + ((0.4 - cy) * 34 * d - sy * 0.35 * d).toFixed(1) + 'px,0)';
-    }
     ctx.clearRect(0, 0, cw, ch);
     var lx = cx * cw, ly = cy * ch;
     for (var i = 0; i < specks.length; i++) {
@@ -185,6 +163,7 @@
     var el = h === '#top' ? 'top' : document.getElementById(h.slice(1));
     if (!el) return;
     e.preventDefault();
+    navTo(h.slice(1));
     scrollToTarget(el);
   });
   function lockScroll(on) {
@@ -192,12 +171,49 @@
     if (lenis) { if (on) lenis.stop(); else lenis.start(); }
   }
 
+  /* ---------- Menu: a pill slides to the section on screen ---------- */
+  var mainNav = $('#mainNav'), navPill = $('.nav-pill'), navCur = '', navLock = 0;
+  var navLinks = $$('a', mainNav), navAll = navLinks.concat($$('.mnav nav a'));
+  var navSecs = navLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function placePill() {
+    var a = $('a[aria-current]', mainNav);
+    if (!a || !a.offsetWidth) return;
+    navPill.style.width = a.offsetWidth + 'px';
+    navPill.style.transform = 'translate3d(' + a.offsetLeft + 'px,0,0)';
+  }
+  function setNav(id) {
+    if (id === navCur) return;
+    navCur = id;
+    navAll.forEach(function (a) {
+      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    placePill();
+  }
+  /* After a click, go straight to the chosen item instead of flashing through every section on the way. */
+  function navTo(id) {
+    if (!navLinks.some(function (a) { return a.getAttribute('href') === '#' + id; })) return;
+    navLock = performance.now() + 1700;
+    setNav(id);
+    setTimeout(spy, 1750);
+  }
+  function spy() {
+    if (performance.now() < navLock) return;
+    var id = navSecs[0].id, line = innerHeight * 0.4;
+    navSecs.forEach(function (s) { if (s.getBoundingClientRect().top <= line) id = s.id; });
+    if (scrollY > 0 && scrollY + innerHeight >= root.scrollHeight - 4) id = navSecs[navSecs.length - 1].id;
+    setNav(id);
+  }
+  ['wheel', 'touchstart'].forEach(function (ev) { addEventListener(ev, function () { navLock = 0; }, { passive: true }); });
+  addEventListener('resize', function () { placePill(); spy(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePill);
+
   /* ---------- Scroll: nav, progress bar, hero parallax, marquee speed ---------- */
   var nav = $('.nav'), bar = $('#progress'), lastY = scrollY, vel = 0, ticking = false;
   function onScroll() {
     ticking = false;
     var y = scrollY;
     nav.classList.toggle('solid', y > 60);
+    spy();
     var h = root.scrollHeight - innerHeight;
     bar.style.transform = 'scaleX(' + (h > 0 ? y / h : 0).toFixed(4) + ')';
     if (!reduced && y < innerHeight * 1.2) {
